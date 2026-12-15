@@ -1,6 +1,10 @@
 <div align="center">
 
-<img src="assets/logo.png" alt="PIM Activator" width="380">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="assets/logo.png">
+  <img src="assets/logo.png" alt="PIM Activator" width="380">
+</picture>
 
 # PIM Activator
 
@@ -43,9 +47,11 @@ Privileged Identity Management is great for security and tedious for admins: ope
 
 <div align="center">
 
-| Windows (dark) | Linux (dark) | Linux (light) |
-|:---:|:---:|:---:|
-| <img src="docs/screenshots/windows-dark.png" width="300"> | <img src="linux/docs/screenshots/linux-2-signed-in.png" width="300"> | <img src="linux/docs/screenshots/linux-4-light.png" width="300"> |
+| Windows | Linux |
+|:---:|:---:|
+| <picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/windows-dark.png"><source media="(prefers-color-scheme: light)" srcset="docs/screenshots/windows-light.png"><img src="docs/screenshots/windows-dark.png" alt="PIM Activator on Windows" width="320"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="linux/docs/screenshots/linux-2-signed-in.png"><source media="(prefers-color-scheme: light)" srcset="linux/docs/screenshots/linux-2-signed-in-light.png"><img src="linux/docs/screenshots/linux-2-signed-in.png" alt="PIM Activator on Linux" width="320"></picture> |
+
+*The screenshots follow your GitHub theme (dark or light). The app has the same two themes, switchable in its header.*
 
 </div>
 

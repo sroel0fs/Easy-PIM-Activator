@@ -109,6 +109,11 @@ chip_geometries = [c.geometry() for c in w.chips.values() if c.isVisible()]
 viewport = w.scroll.viewport().width()
 check("chips stay inside the list area", all(g.right() <= viewport + 1 and g.width() > 20 for g in chip_geometries))
 shot(w, "linux-2-signed-in.png")
+w.btn_light.click()                                   # the same window in the light theme (the README switches by GitHub theme)
+app.processEvents()
+shot(w, "linux-2-signed-in-light.png")
+w.btn_dark.click()
+app.processEvents()
 
 # ---- ticking and activating
 w.chips["Application Administrator"].click()
