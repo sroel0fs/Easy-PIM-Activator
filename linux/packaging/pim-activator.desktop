@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=PIM Activator
+GenericName=PIM role activation
+Comment=Activate Microsoft Entra PIM roles: all at once or selected, with automatic renewal
+Exec=@EXEC@
+Icon=pim-activator
+Terminal=false
+Categories=Utility;
+Keywords=PIM;Entra;Azure;roles;admin;
+StartupWMClass=pim-activator

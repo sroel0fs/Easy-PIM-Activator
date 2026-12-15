@@ -1,0 +1,36 @@
+# Maintainer: PIM Activator contributors
+# Build and install on CachyOS / Arch, from this folder (packaging/):   makepkg -si
+pkgname=pim-activator
+pkgver=1.0.9
+pkgrel=1
+pkgdesc="Activate Microsoft Entra PIM roles: all at once or selected, with automatic renewal"
+arch=('any')
+license=('GPL-3.0-only')
+depends=('python' 'pyside6')
+optdepends=('libnotify: desktop notifications when the desktop has no system tray')
+
+package() {
+    local src="$startdir/.."
+    local app="$pkgdir/usr/share/pim-activator"
+
+    install -d "$app"
+    cp -r "$src/pim_activator" "$app/"
+    find "$app" -name '__pycache__' -type d -prune -exec rm -rf {} +
+    install -Dm644 "$src/docs/MANUAL.md" "$app/pim_activator/data/MANUAL.md"
+    install -Dm644 "$src/CHANGELOG.md" "$app/pim_activator/data/CHANGELOG.md"
+    for f in logo.png logo-dark.png app-icon.png; do
+        install -Dm644 "$src/resources/$f" "$app/pim_activator/data/$f"
+    done
+    install -Dm644 "$src/VERSION" "$app/VERSION"
+    [ -f "$src/LICENSE" ] && install -Dm644 "$src/LICENSE" "$pkgdir/usr/share/licenses/pim-activator/LICENSE"
+
+    sed "s#@APPDIR@#/usr/share/pim-activator#" "$src/packaging/pim-activator" > "$srcdir/pim-activator"
+    install -Dm755 "$srcdir/pim-activator" "$pkgdir/usr/bin/pim-activator"
+    sed "s#@EXEC@#pim-activator#" "$src/packaging/pim-activator.desktop" > "$srcdir/pim-activator.desktop"
+    install -Dm644 "$srcdir/pim-activator.desktop" "$pkgdir/usr/share/applications/pim-activator.desktop"
+
+    for f in "$src"/resources/icons/pim-activator-*.png; do
+        local size="${f##*-}"; size="${size%.png}"
+        install -Dm644 "$f" "$pkgdir/usr/share/icons/hicolor/${size}x${size}/apps/pim-activator.png"
+    done
+}

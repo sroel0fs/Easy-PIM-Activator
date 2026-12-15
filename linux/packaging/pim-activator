@@ -1,0 +1,23 @@
+#!/bin/sh
+# PIM Activator - activate Microsoft Entra PIM roles.
+# Copyright (C) 2026 PIM Activator contributors
+# SPDX-License-Identifier: GPL-3.0-only
+#
+# This program is free software: you can redistribute it and/or modify it under
+# the terms of the GNU General Public License version 3 as published by the Free
+# Software Foundation.
+#
+# This program is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program (see the LICENSE file). If not, see <https://www.gnu.org/licenses/>.
+# Starts PIM Activator. The APPDIR value below is filled in by install.sh and by the PKGBUILD:
+# it is the folder that holds pim_activator/.
+APPDIR="@APPDIR@"
+if [ ! -d "$APPDIR/pim_activator" ]; then
+    # run from the source tree: packaging/ is next to pim_activator/
+    APPDIR="$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)"
+fi
+PYTHONPATH="$APPDIR${PYTHONPATH:+:$PYTHONPATH}" exec python3 -m pim_activator "$@"

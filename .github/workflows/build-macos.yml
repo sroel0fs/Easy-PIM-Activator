@@ -1,0 +1,15 @@
+name: Build macOS app
+on:
+  workflow_dispatch:
+  push:
+    tags: ["macos-v*"]
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sh macos/packaging/build-app.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pim-activator-macos
+          path: macos/dist/*
